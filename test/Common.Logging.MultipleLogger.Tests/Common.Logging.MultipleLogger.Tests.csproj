@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Common.Logging</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Common.Logging.MultipleLogger\Common.Logging.MultipleLogger.csproj" />
+    <ProjectReference Include="..\..\src\Common.Logging.Log4Net\Common.Logging.Log4Net.csproj" />
+    <ProjectReference Include="..\..\src\Common.Logging.NLog\Common.Logging.NLog.csproj" />
+  </ItemGroup>
+
+</Project>

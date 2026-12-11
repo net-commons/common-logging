@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Common.Logging library bindings for the log4net logging framework.</Description>
+    <PackageTags>Log4Net Common.Logging.Log4Net logging log Common.Logging</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Common.Logging\Common.Logging.csproj" />
+    <PackageReference Include="log4net" />
+  </ItemGroup>
+
+</Project>

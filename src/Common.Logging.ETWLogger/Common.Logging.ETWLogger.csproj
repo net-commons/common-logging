@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Common.Logging adapter for logging to Event Tracing for Windows (ETW) subsystem.</Description>
+    <PackageTags>Common.Logging.ETWLogger ETW Event Tracing Windows logging log Common.Logging</PackageTags>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Common.Logging\Common.Logging.csproj" />
+  </ItemGroup>
+
+</Project>

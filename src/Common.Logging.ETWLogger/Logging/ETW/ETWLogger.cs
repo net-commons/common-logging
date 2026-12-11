@@ -1,10 +1,10 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.Diagnostics.Tracing;
+using System.Diagnostics.Tracing;
 using Common.Logging;
 using Common.Logging.Factory;
 

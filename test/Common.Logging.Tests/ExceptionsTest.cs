@@ -25,8 +25,11 @@ using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Runtime.Serialization;
+#if NETFRAMEWORK
 using System.Runtime.Serialization.Formatters.Binary;
+#endif
 using NUnit.Framework;
+using NUnit.Framework.Legacy;
 
 #endregion
 
@@ -71,7 +74,7 @@ namespace Common
         {
             // check to see that the exception is correctly named, with "Exception" at the end
             bool nameIsValid = t.Name.EndsWith("Exception");
-            Assert.IsTrue(nameIsValid, t.Name + " class name must end with Exception.");
+            ClassicAssert.IsTrue(nameIsValid, t.Name + " class name must end with Exception.");
             if (t.IsAbstract)
             {
                 return;
@@ -84,7 +87,6 @@ namespace Common
             // Constructor with a string and an inner exception
             CheckPublicConstructor(t, "(string message, Exception inner)",
                                    typeof (String), typeof (Exception));
-#if !PORTABLE
             // check to see if the serialization constructor is present
             // if exception is sealed, constructor should be private
             // if exception is not sealed, constructor should be protected
@@ -103,8 +105,7 @@ namespace Common
                                           typeof (StreamingContext));
             }
             // check to see if the type is marked as serializable
-            Assert.IsTrue(t.IsSerializable, t.Name + " is not serializable, missing [Serializable]?");
-#endif
+            ClassicAssert.IsTrue(t.IsSerializable, t.Name + " is not serializable, missing [Serializable]?");
             // check to see if there are any public fields. These should be properties instead...
             FieldInfo[] publicFields =
                 t.GetFields(BindingFlags.DeclaredOnly | BindingFlags.Public | BindingFlags.Instance);
@@ -117,7 +118,6 @@ namespace Common
                 }
             }
 
-#if !PORTABLE
             // If this exception has any fields, check to make sure it has a 
             // version of GetObjectData. If not, it does't serialize those fields.
             FieldInfo[] fields =
@@ -136,7 +136,6 @@ namespace Common
             {
                 CheckInstantiation(t);
             }
-#endif
         }
 
         /// <summary>
@@ -152,17 +151,17 @@ namespace Common
                 t.GetConstructor(BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance, null, parameters,
                                  null);
             // fail if constructor does not exist
-            Assert.IsNotNull(ci, t.Name + description + " is a required constructor.");
+            ClassicAssert.IsNotNull(ci, t.Name + description + " is a required constructor.");
             // fail if constructor is private
-            Assert.IsFalse(ci.IsPrivate, t.Name + description + " is private, must be public.");
+            ClassicAssert.IsFalse(ci.IsPrivate, t.Name + description + " is private, must be public.");
             // fail if constructor is protected
-            Assert.IsFalse(ci.IsFamily, t.Name + description + " is internal, must be public.");
+            ClassicAssert.IsFalse(ci.IsFamily, t.Name + description + " is internal, must be public.");
             // fail if constructor is internal
-            Assert.IsFalse(ci.IsAssembly, t.Name + description + " is internal, must be public.");
+            ClassicAssert.IsFalse(ci.IsAssembly, t.Name + description + " is internal, must be public.");
             // fail if constructor is protected internal
-            Assert.IsFalse(ci.IsFamilyOrAssembly, t.Name + description + " is protected internal, must be public.");
+            ClassicAssert.IsFalse(ci.IsFamilyOrAssembly, t.Name + description + " is protected internal, must be public.");
             // sanity check to make sure the constructor is public
-            Assert.IsTrue(ci.IsPublic, t.Name + description + " is not public, must be public.");
+            ClassicAssert.IsTrue(ci.IsPublic, t.Name + description + " is not public, must be public.");
         }
 
         private void CheckProtectedConstructor(Type t, string description, params Type[] parameters)
@@ -172,17 +171,17 @@ namespace Common
                 t.GetConstructor(BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance, null, parameters,
                                  null);
             // fail if constructor does not exist
-            Assert.IsNotNull(ci, t.Name + description + " is a required constructor.");
+            ClassicAssert.IsNotNull(ci, t.Name + description + " is a required constructor.");
             // fail if constructor is public
-            Assert.IsFalse(ci.IsPublic, t.Name + description + " is public, must be protected.");
+            ClassicAssert.IsFalse(ci.IsPublic, t.Name + description + " is public, must be protected.");
             // fail if constructor is private
-            Assert.IsFalse(ci.IsPrivate, t.Name + description + " is private, must be public or protected.");
+            ClassicAssert.IsFalse(ci.IsPrivate, t.Name + description + " is private, must be public or protected.");
             // fail if constructor is internal
-            Assert.IsFalse(ci.IsAssembly, t.Name + description + " is internal, must be protected.");
+            ClassicAssert.IsFalse(ci.IsAssembly, t.Name + description + " is internal, must be protected.");
             // fail if constructor is protected internal
-            Assert.IsFalse(ci.IsFamilyOrAssembly, t.Name + description + " is protected internal, must be protected.");
+            ClassicAssert.IsFalse(ci.IsFamilyOrAssembly, t.Name + description + " is protected internal, must be protected.");
             // sanity check to make sure the constructor is protected
-            Assert.IsTrue(ci.IsFamily, t.Name + description + " is not protected, must be protected.");
+            ClassicAssert.IsTrue(ci.IsFamily, t.Name + description + " is not protected, must be protected.");
         }
 
         private void CheckPrivateConstructor(Type t, string description, params Type[] parameters)
@@ -192,17 +191,17 @@ namespace Common
                 t.GetConstructor(BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance, null, parameters,
                                  null);
             // fail if constructor does not exist
-            Assert.IsNotNull(ci, t.Name + description + " is a required constructor.");
+            ClassicAssert.IsNotNull(ci, t.Name + description + " is a required constructor.");
             // fail if constructor is public
-            Assert.IsFalse(ci.IsPublic, t.Name + description + " is public, must be private.");
+            ClassicAssert.IsFalse(ci.IsPublic, t.Name + description + " is public, must be private.");
             // fail if constructor is protected
-            Assert.IsFalse(ci.IsFamily, t.Name + description + " is protected, must be private.");
+            ClassicAssert.IsFalse(ci.IsFamily, t.Name + description + " is protected, must be private.");
             // fail if constructor is internal
-            Assert.IsFalse(ci.IsAssembly, t.Name + description + " is internal, must be private.");
+            ClassicAssert.IsFalse(ci.IsAssembly, t.Name + description + " is internal, must be private.");
             // fail if constructor is protected internal
-            Assert.IsFalse(ci.IsFamilyOrAssembly, t.Name + description + " is protected internal, must be private.");
+            ClassicAssert.IsFalse(ci.IsFamilyOrAssembly, t.Name + description + " is protected internal, must be private.");
             // sanity check to make sure the constructor is private
-            Assert.IsTrue(ci.IsPrivate, t.Name + description + " is not private, must be private.");
+            ClassicAssert.IsTrue(ci.IsPrivate, t.Name + description + " is not private, must be private.");
         }
 
         /// <summary>
@@ -225,7 +224,7 @@ namespace Common
             try
             {
                 Exception ex = (Exception) ctor.Invoke(new object[] {"My Fingers Turn To Fists"});
-                Assert.IsNotNull(ex.Message, t.Name + "'s Message was null.");
+                ClassicAssert.IsNotNull(ex.Message, t.Name + "'s Message was null.");
             }
             catch (Exception ex)
             {
@@ -236,15 +235,16 @@ namespace Common
             {
                 Exception ex =
                     (Exception) ctor.Invoke(new object[] {"My Fingers Turn To Fists", new FormatException("Bing")});
-                Assert.IsNotNull(ex.Message, t.Name + "'s Message was null.");
-                Assert.IsNotNull(ex.InnerException, t.Name + "'s InnerException was null.");
-                Assert.AreEqual("Bing", ex.InnerException.Message);
+                ClassicAssert.IsNotNull(ex.Message, t.Name + "'s Message was null.");
+                ClassicAssert.IsNotNull(ex.InnerException, t.Name + "'s InnerException was null.");
+                ClassicAssert.AreEqual("Bing", ex.InnerException.Message);
             }
             catch (Exception ex)
             {
                 Assert.Fail("Ctor (string, Exception) for '" + t.Name + "' threw an exception : " + ex.Message);
             }
-            // test the serialization ctor
+#if NETFRAMEWORK
+            // test the serialization ctor (BinaryFormatter is not supported on .NET 9+)
             try
             {
                 ctor = t.GetConstructor(new Type[] {typeof (string)});
@@ -254,12 +254,13 @@ namespace Common
                 bf.Serialize(ms, ex);
                 ms.Seek(0, 0);
                 Exception inex = (Exception) bf.Deserialize(ms);
-                Assert.IsNotNull(inex);
+                ClassicAssert.IsNotNull(inex);
             }
             catch (Exception ex)
             {
                 Assert.Fail("Ctor (Serialization) for '" + t.Name + "' threw an exception : " + ex.Message);
             }
+#endif
         }
 
         #endregion

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Common.Logging</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Common.Logging.Serilog\Common.Logging.Serilog.csproj" />
+    <ProjectReference Include="..\Common.Logging.TestUtils\Common.Logging.TestUtils.csproj" />
+  </ItemGroup>
+
+</Project>

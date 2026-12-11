@@ -3,6 +3,33 @@ Common.Logging CHANGELOG
 http://github.com/net-commons/common-logging
 http://netcommon.sf.net
 
+Release 4.0.0, unreleased
+
+Summary: Modernized build and target frameworks (breaking release)
+
+Breaking Changes
+ - all packages target net481, netstandard2.0 and net10.0 only
+ - Common.Logging.Portable removed; reference Common.Logging instead (it now supports netstandard2.0)
+ - versioned adapter packages replaced by unversioned packages tracking the latest major version of each library:
+   Common.Logging.Log4Net (log4net 3.x), Common.Logging.NLog (NLog 5.x/6.x), Common.Logging.Serilog (Serilog 4.x),
+   Common.Logging.ApplicationInsights (Microsoft.ApplicationInsights 2.x)
+ - removed packages: Common.Logging.Log4Net12xx/Log4Net208/Log4Net*, Common.Logging.NLog10/20/31/32/40/41/444,
+   Common.Logging.EntLib31/41/50/60, Common.Logging.Serilog1514, Common.Logging.ApplicationInsights0170/240,
+   Silverlight, WinRT and PCL builds
+ - Common.Logging.ETWLogger uses System.Diagnostics.Tracing instead of Microsoft.Diagnostics.Tracing.EventSource
+ - Serilog appSettings: use serilog:using:CommonLogging (Serilog.Settings.AppSettings 3.x format)
+
+New Features
+ - app.config configuration is supported on .NET via System.Configuration.ConfigurationManager
+
+Build
+ - SDK-style projects with central package management, built with the .NET 10 SDK (build.cmd / build.ps1)
+ - NAnt, nuget.exe, lib\ binaries and project.json/xproj projects removed
+ - tests migrated to NUnit 4 and Moq and run on net481 and net10.0
+ - GitHub Actions build replaces AppVeyor
+
+---------------------------
+
 Release 3.1.0, March 26, 2015
 
 Summary: New Features and Bug Fix release

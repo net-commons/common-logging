@@ -1,14 +1,27 @@
 # Common.Logging .NET
 
 ## Project Build Status
-[![Build status](https://ci.appveyor.com/api/projects/status/nyht5oguhan7gk2c/branch/master?svg=true)](https://ci.appveyor.com/project/sbohlen/common-logging/branch/master)
-
-*Note: Build may periodically fail due to issues with the code-coverage tooling (NCover) being unable to reliably connect to the test-runner during test-runs on the CI server platform we've selected (Appveyor).  Work continues to investigate this further, but until resolved properly visitors are advised to discount failing builds reported here. 
+[![build](https://github.com/net-commons/common-logging/actions/workflows/build.yml/badge.svg)](https://github.com/net-commons/common-logging/actions/workflows/build.yml)
 
 ## Introduction
 
 Provides a simple logging abstraction to switch between different logging implementations.
-There is current support for log4net, NLog, Microsoft Enterprise Library logging, Microsoft Application Insights, Microsoft Event Tracing for Windows, and Serilog.
+There is current support for log4net, NLog, Microsoft Application Insights, Microsoft Event Tracing for Windows, and Serilog.
+
+All packages target `net481`, `netstandard2.0` and `net10.0`.
+
+| Package | Logging library |
+|---|---|
+| Common.Logging.Core | |
+| Common.Logging | |
+| Common.Logging.Log4Net | log4net 3.x |
+| Common.Logging.NLog | NLog 5.x / 6.x |
+| Common.Logging.Serilog | Serilog 4.x |
+| Common.Logging.ApplicationInsights | Microsoft.ApplicationInsights 2.x |
+| Common.Logging.ETWLogger | System.Diagnostics.Tracing |
+| Common.Logging.MultipleLogger | |
+
+On .NET (Core) the `app.config` sections are read using System.Configuration.ConfigurationManager.
 
 Additionally Common.Logging comes with a set of base classes making the integration of any log system a breeze.
 
@@ -54,20 +67,16 @@ Then add the relevant sections to your `app.config` or `web.config`:
 ```
 
 ## NLog Quickstart
-There are different packages for each major NLog version. Install the correct package for your referenced NLog version. This example installs the adapter for NLog v4.1:
+Install the NLog adapter:
 
-    PM> Install-Package Common.Logging.NLog41
+    PM> Install-Package Common.Logging.NLog
 
-If you are using NLog v4.0, you should install the `Common.Logging.NLog40` package and so on.  
-
-NB: Because NLog is using semver and the same strong name for every major version, Common.Logging.NLog40 and Common.Logging.NLog41 works for all NLog 4.x version. Common.Logging.NLog41 is the recommend version
-
-The app config should then have a common logging section like below. Be sure to match the `factoryAdapter type` with your installed `Common.Logging.NLogXX` version. 
+The app config should then have a common logging section like below.
 
 ```xml
 <common>
     <logging>
-      <factoryAdapter type="Common.Logging.NLog.NLogLoggerFactoryAdapter, Common.Logging.NLog41">
+      <factoryAdapter type="Common.Logging.NLog.NLogLoggerFactoryAdapter, Common.Logging.NLog">
     	<arg key="configType" value="INLINE" />
       </factoryAdapter>
     </logging>
@@ -79,9 +88,9 @@ The app config should then have a common logging section like below. Be sure to 
 ```
 
 ## Application Insights Quickstart
-There are different packages for each major Application Insights version. Install the correct package for your referenced Application Insights version. This example installs the adapter for Application Insights v0.17:
+Install the Application Insights adapter:
 
-    PM> Install-Package Microsoft.ApplicationInsights -Version 0.17.0
+    PM> Install-Package Common.Logging.ApplicationInsights
 
 The app config should then have an Application Insights section like below. Be sure to set the InstrumentationKey with your InstrumentationKey retrieved from Application Insights portal https://portal.azure.com.
 
@@ -100,19 +109,26 @@ See module documentation and [Source Forge](http://netcommon.sf.net/) for other 
 
 ## Solution Layout
 
-* **bin** contains the Common.Logging distribution dll files
-* **doc** contains reference documentation.
-* **shared** contains shared nant build scripts
-* **modules** contains the sourcecode for Common.Logging.XXXX modules
-* **redist** contains redistributable assemblies like log4net for your convenience
+* **src** contains the source code for Common.Logging and the Common.Logging.XXXX adapters
+* **test** contains the unit and integration tests
+* **examples** contains a sample console application
+* **doc** contains reference documentation
 
 The Common Infrastructure Libraries for .NET are released under the terms of the Apache Software License (see [license.txt](license.txt)).
 
 
 ## Building
 
-* Clone the [GitHub repository](https://github.com/net-commons/common-logging) 
-* Install Silverlight SDK 5
-* [Optional] Install Java for the documentation builder
-* Create a strong name key. `c:\netcommon>sn -k common.net.snk`
-* Build the the solution. `c:\netcommon>build-release.cmd`
+Requirements:
+
+* [.NET 10 SDK](https://dotnet.microsoft.com/download) (see `global.json`)
+* Windows with the .NET Framework 4.8.1 targeting pack to build and test the `net481` targets
+* Visual Studio 2026, or Visual Studio 2022 17.14+ for the `net481`/`netstandard2.0` targets (use the `dotnet` CLI for `net10.0`)
+
+Steps:
+
+* Clone the [GitHub repository](https://github.com/net-commons/common-logging)
+* [Optional] Add the strong name key `common.net.snk` to the repository root. Without it the assemblies are not signed.
+* Build, test and pack: `build.cmd` (or `.\build.ps1`). Packages are written to `artifacts\packages`.
+
+Alternatively use the `dotnet` CLI directly, e.g. `dotnet build Common.Logging.sln -c Release` and `dotnet test Common.Logging.sln -c Release`.

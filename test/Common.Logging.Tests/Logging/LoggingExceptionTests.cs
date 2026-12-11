@@ -32,7 +32,7 @@ namespace Common.Logging
     [TestFixture]
     public class LoggingExceptionTests : ExceptionsTest
     {
-        [TestFixtureSetUp]
+        [OneTimeSetUp]
         public void FixtureSetUp()
         {
             AssemblyToCheck = Assembly.GetAssembly(typeof (ConfigurationException));

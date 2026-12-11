@@ -1,6 +1,5 @@
-﻿using System;
-using System.Diagnostics.Eventing.Reader;
-using Microsoft.Diagnostics.Tracing;
+using System;
+using System.Diagnostics.Tracing;
 
 namespace Common.Logging.ETW
 {

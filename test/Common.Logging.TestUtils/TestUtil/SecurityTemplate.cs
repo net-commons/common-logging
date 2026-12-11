@@ -18,6 +18,8 @@
 
 #endregion
 
+#if NETFRAMEWORK
+
 using System;
 using System.Collections.Generic;
 using System.Drawing.Printing;
@@ -504,3 +506,37 @@ namespace Common.TestUtil
 //        }
     }
 }
+
+#else
+
+namespace Common.TestUtil
+{
+    /// <summary>
+    /// Code Access Security is not available on this platform. Callbacks are invoked
+    /// with the current (full trust) permissions.
+    /// </summary>
+    public class SecurityTemplate
+    {
+        public static readonly string PERMISSIONSET_FULLTRUST = "FullTrust";
+        public static readonly string PERMISSIONSET_NOTHING = "Nothing";
+        public static readonly string PERMISSIONSET_MEDIUMTRUST = "MediumTrust";
+        public static readonly string PERMISSIONSET_LOWTRUST = "LowTrust";
+        public static readonly string PERMISSIONSET_ASPNET = "ASP.Net";
+
+        public SecurityTemplate(bool allowUnmanagedCode)
+        {
+        }
+
+        public void PartialTrustInvoke(System.Threading.ThreadStart callback)
+        {
+            callback();
+        }
+
+        public void PartialTrustInvoke(string permissionSetName, System.Threading.ThreadStart callback)
+        {
+            callback();
+        }
+    }
+}
+
+#endif

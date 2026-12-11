@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Common.Logging library bindings for the NLog logging framework.</Description>
+    <PackageTags>NLog Common.Logging.NLog logging log Common.Logging</PackageTags>
+    <!-- MDC/NDC are obsolete since NLog 5 but still supported; the thread variables contexts are built on them -->
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Common.Logging\Common.Logging.csproj" />
+    <PackageReference Include="NLog" />
+  </ItemGroup>
+
+</Project>

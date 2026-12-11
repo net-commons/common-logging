@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Common.Logging library bindings for Application Insights logging framework.</Description>
+    <PackageTags>ApplicationInsights Common.Logging.ApplicationInsights logging log Common.Logging</PackageTags>
+    <!-- Application Insights does not allow partially trusted callers -->
+    <IncludeCommonAssemblyInfo>false</IncludeCommonAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Common.Logging\Common.Logging.csproj" />
+    <PackageReference Include="Microsoft.ApplicationInsights" />
+  </ItemGroup>
+
+</Project>
