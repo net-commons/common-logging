@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Common.Logging</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Common.Logging.Log4Net\Common.Logging.Log4Net.csproj" />
+    <ProjectReference Include="..\Common.Logging.TestUtils\Common.Logging.TestUtils.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Logging\Log4Net\CommonLoggingAppenderTests_log4net.config.xml" LogicalName="Common.Logging.Log4Net.CommonLoggingAppenderTests_log4net.config.xml" />
+  </ItemGroup>
+
+</Project>

@@ -22,6 +22,7 @@ using System.Configuration;
 using Common.Logging.Configuration;
 using Common.Logging.Simple;
 using NUnit.Framework;
+using NUnit.Framework.Legacy;
 
 namespace Common.Logging
 {
@@ -60,7 +61,6 @@ namespace Common.Logging
         }
 
         [Test]
-        [ExpectedException(typeof(ConfigurationException))]
         public void NoTypeElementForAdapterDeclaration()
         {
             const string xml =
@@ -71,11 +71,10 @@ namespace Common.Logging
       </factoryAdapter>
     </logging>";
             StandaloneConfigurationReader reader = new StandaloneConfigurationReader(xml);
-            reader.GetSection(null);
+            Assert.Throws<ConfigurationException>(() => reader.GetSection(null));
         }
 
         [Test]
-        [ExpectedException(typeof(ConfigurationException))]
         public void NoKeyElementForAdapterArguments()
         {
             const string xml =
@@ -86,7 +85,7 @@ namespace Common.Logging
       </factoryAdapter>
     </logging>";
             StandaloneConfigurationReader reader = new StandaloneConfigurationReader(xml);
-            reader.GetSection(null);
+            Assert.Throws<ConfigurationException>(() => reader.GetSection(null));
         }
 
         [Test]
@@ -99,8 +98,8 @@ namespace Common.Logging
     </logging>";
             StandaloneConfigurationReader reader = new StandaloneConfigurationReader(xml);
             LogSetting setting = reader.GetSection(null) as LogSetting;
-            Assert.IsNotNull(setting);
-            Assert.AreEqual(typeof(ConsoleOutLoggerFactoryAdapter), setting.FactoryAdapterType);
+            ClassicAssert.IsNotNull(setting);
+            ClassicAssert.AreEqual(typeof(ConsoleOutLoggerFactoryAdapter), setting.FactoryAdapterType);
 
         }
 
@@ -114,8 +113,8 @@ namespace Common.Logging
     </logging>";
             StandaloneConfigurationReader reader = new StandaloneConfigurationReader(xml);
             LogSetting setting = reader.GetSection(null) as LogSetting;
-            Assert.IsNotNull(setting);
-            Assert.AreEqual(typeof(TraceLoggerFactoryAdapter), setting.FactoryAdapterType);
+            ClassicAssert.IsNotNull(setting);
+            ClassicAssert.AreEqual(typeof(TraceLoggerFactoryAdapter), setting.FactoryAdapterType);
 
         }
 
@@ -129,8 +128,8 @@ namespace Common.Logging
     </logging>";
             StandaloneConfigurationReader reader = new StandaloneConfigurationReader(xml);
             LogSetting setting = reader.GetSection(null) as LogSetting;
-            Assert.IsNotNull(setting);
-            Assert.AreEqual(typeof(NoOpLoggerFactoryAdapter), setting.FactoryAdapterType);
+            ClassicAssert.IsNotNull(setting);
+            ClassicAssert.AreEqual(typeof(NoOpLoggerFactoryAdapter), setting.FactoryAdapterType);
 
         }
 
@@ -148,16 +147,16 @@ namespace Common.Logging
     </logging>";
             StandaloneConfigurationReader reader = new StandaloneConfigurationReader( xml );
             LogSetting setting = reader.GetSection( null ) as LogSetting;
-            Assert.IsNotNull( setting );
+            ClassicAssert.IsNotNull( setting );
 
-            Assert.AreEqual(3, setting.Properties.Count);
+            ClassicAssert.AreEqual(3, setting.Properties.Count);
             var expectedValue = new[] { "DEBUG" };
             CollectionAssert.AreEqual(expectedValue, setting.Properties.GetValues("level1"));
             CollectionAssert.AreEqual(expectedValue, setting.Properties.GetValues("level2"));
             CollectionAssert.AreEqual(expectedValue, setting.Properties.GetValues("LEVEL3"));
             
-            //Assert.AreEqual( 1, setting.Properties.Count );
-            //Assert.AreEqual( 3, setting.Properties.GetValues("LeVeL").Length );
+            //ClassicAssert.AreEqual( 1, setting.Properties.Count );
+            //ClassicAssert.AreEqual( 3, setting.Properties.GetValues("LeVeL").Length );
         }
     }
 }

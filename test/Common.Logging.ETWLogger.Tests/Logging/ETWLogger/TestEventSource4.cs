@@ -1,6 +1,6 @@
 using System;
 using Common.Logging.ETW;
-using Microsoft.Diagnostics.Tracing;
+using System.Diagnostics.Tracing;
 
 namespace Common.Logging.ETWLogger.Tests
 {

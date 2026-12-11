@@ -1,0 +1,12 @@
+<Project>
+
+  <!--
+    On .NET (Core) System.Configuration.ConfigurationManager reads the config file of the entry assembly,
+    which is the vstest host when running tests. Provide the test project's app.config under that name.
+  -->
+  <Target Name="CopyAppConfigForTestHost" AfterTargets="Build"
+          Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' And '$(AppConfig)' != '' And '$(IsTestProject)' == 'true'">
+    <Copy SourceFiles="$(AppConfig)" DestinationFiles="$(OutDir)testhost.dll.config" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

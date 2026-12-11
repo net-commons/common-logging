@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Common.Logging.Core contains the low-level abstractions common to all other Common.Logging packages.</Description>
+    <PackageTags>Common.Logging.Core logging log Common.Logging</PackageTags>
+  </PropertyGroup>
+
+</Project>

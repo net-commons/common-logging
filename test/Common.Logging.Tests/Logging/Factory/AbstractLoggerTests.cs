@@ -1,4 +1,4 @@
-﻿#region License
+#region License
 
 /*
  * Copyright 2002-2009 the original author or authors.
@@ -22,11 +22,10 @@ using System;
 using System.Collections;
 using System.Globalization;
 using System.Reflection;
+using System.Collections.Generic;
 using NUnit.Framework;
-using Rhino.Mocks;
-using Rhino.Mocks.Interfaces;
+using NUnit.Framework.Legacy;
 using FormatMessageCallback = System.Action<Common.Logging.FormatMessageHandler>;
-using Is=Rhino.Mocks.Constraints.Is;
 
 namespace Common.Logging.Factory
 {
@@ -53,7 +52,7 @@ namespace Common.Logging.Factory
                 MethodInfo[] logMethods = GetLogMethodSignatures(logLevel);
                 for (int i = 0; i < logLevels.Length; i++)
                 {
-                    Assert.IsNotNull(logMethods[i],
+                    ClassicAssert.IsNotNull(logMethods[i],
                                      "Method with signature #{0} not implemented for level {1}", i, logLevel);
                 }
             }
@@ -76,8 +75,6 @@ namespace Common.Logging.Factory
         /// </summary>
         private static void LogsMessage(string levelName)
         {
-            MockRepository mocks = new MockRepository();
-
             TestLogger log = new TestLogger();
             Exception ex = new Exception();
 
@@ -87,54 +84,54 @@ namespace Common.Logging.Factory
             LogLevel logLevel = (LogLevel)Enum.Parse(typeof(LogLevel), levelName);
 
             Invoke(log, logMethods[0], "messageObject0");
-            Assert.AreEqual(logLevel, log.LastLogLevel);
-            Assert.AreEqual("messageObject0", log.LastMessage);
-            Assert.AreEqual(null, log.LastException);
+            ClassicAssert.AreEqual(logLevel, log.LastLogLevel);
+            ClassicAssert.AreEqual("messageObject0", log.LastMessage);
+            ClassicAssert.AreEqual(null, log.LastException);
 
             Invoke(log, logMethods[1], "messageObject1", ex);
-            Assert.AreEqual(logLevel, log.LastLogLevel);
-            Assert.AreEqual("messageObject1", log.LastMessage);
-            Assert.AreEqual(ex, log.LastException);
+            ClassicAssert.AreEqual(logLevel, log.LastLogLevel);
+            ClassicAssert.AreEqual("messageObject1", log.LastMessage);
+            ClassicAssert.AreEqual(ex, log.LastException);
 
             Invoke(log, logMethods[2], "format2 {0}", new object[] { "arg2" });
-            Assert.AreEqual(logLevel, log.LastLogLevel);
-            Assert.AreEqual("format2 arg2", log.LastMessage);
-            Assert.AreEqual(null, log.LastException);
+            ClassicAssert.AreEqual(logLevel, log.LastLogLevel);
+            ClassicAssert.AreEqual("format2 arg2", log.LastMessage);
+            ClassicAssert.AreEqual(null, log.LastException);
 
             Invoke(log, logMethods[3], "format3 {0}", ex, new object[] { "arg3" });
-            Assert.AreEqual(logLevel, log.LastLogLevel);
-            Assert.AreEqual("format3 arg3", log.LastMessage);
-            Assert.AreEqual(ex, log.LastException);
+            ClassicAssert.AreEqual(logLevel, log.LastLogLevel);
+            ClassicAssert.AreEqual("format3 arg3", log.LastMessage);
+            ClassicAssert.AreEqual(ex, log.LastException);
 
             Invoke(log, logMethods[4], CultureInfo.CreateSpecificCulture("de-de"), "format4 {0}", new object[] { 4.1 });
-            Assert.AreEqual(logLevel, log.LastLogLevel);
-            Assert.AreEqual("format4 4,1", log.LastMessage);
-            Assert.AreEqual(null, log.LastException);
+            ClassicAssert.AreEqual(logLevel, log.LastLogLevel);
+            ClassicAssert.AreEqual("format4 4,1", log.LastMessage);
+            ClassicAssert.AreEqual(null, log.LastException);
 
             Invoke(log, logMethods[5], CultureInfo.CreateSpecificCulture("de-de"), "format5 {0}", ex, new object[] { 5.1 });
-            Assert.AreEqual(logLevel, log.LastLogLevel);
-            Assert.AreEqual("format5 5,1", log.LastMessage);
-            Assert.AreEqual(ex, log.LastException);
+            ClassicAssert.AreEqual(logLevel, log.LastLogLevel);
+            ClassicAssert.AreEqual("format5 5,1", log.LastMessage);
+            ClassicAssert.AreEqual(ex, log.LastException);
 
             Invoke(log, logMethods[6], TestFormatMessageCallback.MessageCallback("message6"));
-            Assert.AreEqual(logLevel, log.LastLogLevel);
-            Assert.AreEqual("message6", log.LastMessage);
-            Assert.AreEqual(null, log.LastException);
+            ClassicAssert.AreEqual(logLevel, log.LastLogLevel);
+            ClassicAssert.AreEqual("message6", log.LastMessage);
+            ClassicAssert.AreEqual(null, log.LastException);
 
             Invoke(log, logMethods[7], TestFormatMessageCallback.MessageCallback("message7"), ex);
-            Assert.AreEqual(logLevel, log.LastLogLevel);
-            Assert.AreEqual("message7", log.LastMessage);
-            Assert.AreEqual(ex, log.LastException);
+            ClassicAssert.AreEqual(logLevel, log.LastLogLevel);
+            ClassicAssert.AreEqual("message7", log.LastMessage);
+            ClassicAssert.AreEqual(ex, log.LastException);
 
             Invoke(log, logMethods[8], CultureInfo.CreateSpecificCulture("de-de"), TestFormatMessageCallback.MessageCallback("format8 {0}", new object[] { 8.1 }));
-            Assert.AreEqual(logLevel, log.LastLogLevel);
-            Assert.AreEqual("format8 8,1", log.LastMessage);
-            Assert.AreEqual(null, log.LastException);
+            ClassicAssert.AreEqual(logLevel, log.LastLogLevel);
+            ClassicAssert.AreEqual("format8 8,1", log.LastMessage);
+            ClassicAssert.AreEqual(null, log.LastException);
 
             Invoke(log, logMethods[9], CultureInfo.CreateSpecificCulture("de-de"), TestFormatMessageCallback.MessageCallback("format9 {0}", new object[] { 9.1 }), ex);
-            Assert.AreEqual(logLevel, log.LastLogLevel);
-            Assert.AreEqual("format9 9,1", log.LastMessage);
-            Assert.AreEqual(ex, log.LastException);
+            ClassicAssert.AreEqual(logLevel, log.LastLogLevel);
+            ClassicAssert.AreEqual("format9 9,1", log.LastMessage);
+            ClassicAssert.AreEqual(ex, log.LastException);
         }
 
         [Test]
@@ -154,42 +151,15 @@ namespace Common.Logging.Factory
         /// </summary>
         private static void WriteIsCalledWithCorrectLogLevel(string levelName)
         {
-            MockRepository mocks = new MockRepository();
-
-            AbstractTestLogger log = (AbstractTestLogger)mocks.PartialMock(typeof(AbstractTestLogger));
-            Exception ex = (Exception)mocks.StrictMock(typeof(Exception));
-            object messageObject = mocks.StrictMock(typeof(object));
-            object formatArg = mocks.StrictMock(typeof(object));
+            RecordingTestLogger log = new RecordingTestLogger();
+            Exception ex = new Exception();
+            object messageObject = new NonEvaluatableObject();
+            object formatArg = new NonEvaluatableObject();
             FormatMessageCallback failCallback = TestFormatMessageCallback.FailCallback();
 
             MethodInfo[] logMethods = GetLogMethodSignatures(levelName);
 
             LogLevel logLevel = (LogLevel) Enum.Parse(typeof (LogLevel), levelName);
-
-            using (mocks.Ordered())
-            {
-                log.Log(logLevel, null, null);
-                LastCall.Constraints(Is.Equal(logLevel), Is.Anything(), Is.Null());
-                log.Log(logLevel, null, ex);
-                LastCall.Constraints(Is.Equal(logLevel), Is.Anything(), Is.Same(ex));
-                log.Log(logLevel, null, null);
-                LastCall.Constraints(Is.Equal(logLevel), Is.Anything(), Is.Null());
-                log.Log(logLevel, null, ex);
-                LastCall.Constraints(Is.Equal(logLevel), Is.Anything(), Is.Same(ex));
-                log.Log(logLevel, null, null);
-                LastCall.Constraints(Is.Equal(logLevel), Is.Anything(), Is.Null());
-                log.Log(logLevel, null, ex);
-                LastCall.Constraints(Is.Equal(logLevel), Is.Anything(), Is.Same(ex));
-                log.Log(logLevel, null, null);
-                LastCall.Constraints(Is.Equal(logLevel), Is.Anything(), Is.Null());
-                log.Log(logLevel, null, ex);
-                LastCall.Constraints(Is.Equal(logLevel), Is.Anything(), Is.Same(ex));
-                log.Log(logLevel, null, null);
-                LastCall.Constraints(Is.Equal(logLevel), Is.Anything(), Is.Null());
-                log.Log(logLevel, null, ex);
-                LastCall.Constraints(Is.Equal(logLevel), Is.Anything(), Is.Same(ex));
-            }
-            mocks.ReplayAll();
 
             Invoke(log, logMethods[0], messageObject);
             Invoke(log, logMethods[1], messageObject, ex);
@@ -202,7 +172,12 @@ namespace Common.Logging.Factory
             Invoke(log, logMethods[8], CultureInfo.InvariantCulture, failCallback);
             Invoke(log, logMethods[9], CultureInfo.InvariantCulture, failCallback, ex);
 
-            mocks.VerifyAll();
+            ClassicAssert.AreEqual(10, log.Calls.Count);
+            for (int i = 0; i < log.Calls.Count; i++)
+            {
+                ClassicAssert.AreEqual(logLevel, log.Calls[i].Level);
+                ClassicAssert.AreSame(i % 2 == 0 ? null : ex, log.Calls[i].Exception);
+            }
         }
 
         [Test]
@@ -223,50 +198,13 @@ namespace Common.Logging.Factory
         /// </summary>
         private static void WriteAndEvaluateOnlyWhenLevelEnabled(string levelName)
         {
-            MockRepository mocks = new MockRepository();
-
-            AbstractLogger log = (AbstractLogger)mocks.StrictMock(typeof(AbstractLogger));
-            Exception ex = (Exception)mocks.StrictMock(typeof(Exception));
-            object messageObject = mocks.StrictMock(typeof(object));
-            object formatArg = mocks.StrictMock(typeof(object));
+            DisabledTestLogger log = new DisabledTestLogger();
+            Exception ex = new Exception();
+            object messageObject = new NonEvaluatableObject();
+            object formatArg = new NonEvaluatableObject();
             FormatMessageCallback failCallback = TestFormatMessageCallback.FailCallback();
 
             MethodInfo[] logMethods = GetLogMethodSignatures(levelName);
-
-            using (mocks.Ordered())
-            {
-                Invoke(log, logMethods[0], messageObject);
-                LastCall.CallOriginalMethod(OriginalCallOptions.CreateExpectation);
-                Expect.Call(IsLevelEnabled(log, levelName)).Return(false);
-                Invoke(log, logMethods[1], messageObject, ex);
-                LastCall.CallOriginalMethod(OriginalCallOptions.CreateExpectation);
-                Expect.Call(IsLevelEnabled(log, levelName)).Return(false);
-                Invoke(log, logMethods[2], "format", new object[] { formatArg });
-                LastCall.CallOriginalMethod(OriginalCallOptions.CreateExpectation);
-                Expect.Call(IsLevelEnabled(log, levelName)).Return(false);
-                Invoke(log, logMethods[3], "format", ex, new object[] { formatArg });
-                LastCall.CallOriginalMethod(OriginalCallOptions.CreateExpectation);
-                Expect.Call(IsLevelEnabled(log, levelName)).Return(false);
-                Invoke(log, logMethods[4], CultureInfo.InvariantCulture, "format", new object[] { formatArg });
-                LastCall.CallOriginalMethod(OriginalCallOptions.CreateExpectation);
-                Expect.Call(IsLevelEnabled(log, levelName)).Return(false);
-                Invoke(log, logMethods[5], CultureInfo.InvariantCulture, "format", ex, new object[] { formatArg });
-                LastCall.CallOriginalMethod(OriginalCallOptions.CreateExpectation);
-                Expect.Call(IsLevelEnabled(log, levelName)).Return(false);
-                Invoke(log, logMethods[6], failCallback);
-                LastCall.CallOriginalMethod(OriginalCallOptions.CreateExpectation);
-                Expect.Call(IsLevelEnabled(log, levelName)).Return(false);
-                Invoke(log, logMethods[7], failCallback, ex);
-                LastCall.CallOriginalMethod(OriginalCallOptions.CreateExpectation);
-                Expect.Call(IsLevelEnabled(log, levelName)).Return(false);
-                Invoke(log, logMethods[8], CultureInfo.InvariantCulture, failCallback);
-                LastCall.CallOriginalMethod(OriginalCallOptions.CreateExpectation);
-                Expect.Call(IsLevelEnabled(log, levelName)).Return(false);
-                Invoke(log, logMethods[9], CultureInfo.InvariantCulture, failCallback, ex);
-                LastCall.CallOriginalMethod(OriginalCallOptions.CreateExpectation);
-                Expect.Call(IsLevelEnabled(log, levelName)).Return(false);
-            }
-            mocks.ReplayAll();
 
             Invoke(log, logMethods[0], messageObject);
             Invoke(log, logMethods[1], messageObject, ex);
@@ -279,28 +217,7 @@ namespace Common.Logging.Factory
             Invoke(log, logMethods[8], CultureInfo.InvariantCulture, failCallback);
             Invoke(log, logMethods[9], CultureInfo.InvariantCulture, failCallback, ex);
 
-            mocks.VerifyAll();
-        }
-
-        private static bool IsLevelEnabled(ILog log, string logLevelName)
-        {
-            switch(logLevelName)
-            {
-                case "Trace":
-                    return log.IsTraceEnabled;
-                case "Debug":
-                    return log.IsDebugEnabled;
-                case "Info":
-                    return log.IsInfoEnabled;
-                case "Warn":
-                    return log.IsWarnEnabled;
-                case "Error":
-                    return log.IsErrorEnabled;
-                case "Fatal":
-                    return log.IsFatalEnabled;
-                default:
-                    throw new ArgumentOutOfRangeException("logLevelName", logLevelName, "unknown log level ");
-            }
+            ClassicAssert.AreEqual(10, log.GetLevelChecks(levelName));
         }
 
         private static readonly Type[][] methodSignatures =
@@ -472,6 +389,69 @@ namespace Common.Logging.Factory
             public override bool IsWarnEnabled
             {
                 get { return true; }
+            }
+        }
+
+        /// <summary>
+        /// Records all calls routed to <see cref="AbstractTestLogger.Log"/> without evaluating the message.
+        /// </summary>
+        public class RecordingTestLogger : AbstractTestLogger
+        {
+            public struct Call
+            {
+                public LogLevel Level;
+                public Exception Exception;
+            }
+
+            public readonly List<Call> Calls = new List<Call>();
+
+            public override void Log(LogLevel level, object message, Exception exception)
+            {
+                Calls.Add(new Call { Level = level, Exception = exception });
+            }
+        }
+
+        /// <summary>
+        /// A logger with all levels disabled, counting how often each level has been checked.
+        /// </summary>
+        public class DisabledTestLogger : AbstractLogger
+        {
+            private readonly Dictionary<string, int> levelChecks = new Dictionary<string, int>();
+
+            public int GetLevelChecks(string levelName)
+            {
+                int count;
+                return levelChecks.TryGetValue(levelName, out count) ? count : 0;
+            }
+
+            private bool CheckLevel(string levelName)
+            {
+                levelChecks[levelName] = GetLevelChecks(levelName) + 1;
+                return false;
+            }
+
+            protected override void WriteInternal(LogLevel level, object message, Exception exception)
+            {
+                Assert.Fail("must never be called - level is disabled");
+            }
+
+            public override bool IsTraceEnabled { get { return CheckLevel("Trace"); } }
+            public override bool IsDebugEnabled { get { return CheckLevel("Debug"); } }
+            public override bool IsErrorEnabled { get { return CheckLevel("Error"); } }
+            public override bool IsFatalEnabled { get { return CheckLevel("Fatal"); } }
+            public override bool IsInfoEnabled { get { return CheckLevel("Info"); } }
+            public override bool IsWarnEnabled { get { return CheckLevel("Warn"); } }
+        }
+
+        /// <summary>
+        /// Fails the test if it gets evaluated.
+        /// </summary>
+        private class NonEvaluatableObject
+        {
+            public override string ToString()
+            {
+                Assert.Fail("argument must not be evaluated");
+                return null;
             }
         }
     }

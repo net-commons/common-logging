@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Common.Logging</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Common.Logging.ETWLogger\Common.Logging.ETWLogger.csproj" />
+    <ProjectReference Include="..\Common.Logging.TestUtils\Common.Logging.TestUtils.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="launch-perfview-for-collect.cmd" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
+</Project>

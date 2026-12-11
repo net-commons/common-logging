@@ -56,6 +56,7 @@ namespace Common.Logging
         [Test]
         public void SecurityPolicyIsInPlace()
         {
+#if NETFRAMEWORK
             if (CompliantTrustLevelName != null 
                 && CompliantTrustLevelName != SecurityTemplate.PERMISSIONSET_FULLTRUST)
             Assert.Throws<SecurityException>(delegate
@@ -65,6 +66,9 @@ namespace Common.Logging
                      new ReflectionPermission(ReflectionPermissionFlag.AllFlags).Demand();
                  });
             });
+#else
+            Assert.Ignore("Code Access Security is not supported on this platform");
+#endif
         }
 
         [Test]
@@ -162,7 +166,6 @@ namespace Common.Logging
             log.Fatal("Hi Fatal");
         }
 
-#if NET_3_0
         protected virtual void CanLogMessageWithException(ILog log)
         {
             log.Trace(m => m("Hi {0}", "dude"));
@@ -172,17 +175,6 @@ namespace Common.Logging
             log.Error(m => m("Hi {0}", "dude"), new ArithmeticException());
             log.Fatal(m => m("Hi {0}", "dude"), new ArithmeticException());
         }
-#else
-        protected virtual void CanLogMessageWithException(ILog log)
-        {
-            log.TraceFormat("Hi {0}", new ArithmeticException(), "Trace");
-            log.DebugFormat("Hi {0}", new ArithmeticException(), "Debug");
-            log.InfoFormat("Hi {0}", new ArithmeticException(), "Info");
-            log.WarnFormat("Hi {0}", new ArithmeticException(), "Warn");
-            log.ErrorFormat("Hi {0}", new ArithmeticException(), "Error");
-            log.FatalFormat("Hi {0}", new ArithmeticException(), "Fatal");
-        }
-#endif
 
         protected delegate TResult Func<TResult, TArg1>(TArg1 arg1);
 

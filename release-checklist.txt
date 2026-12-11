@@ -1,20 +1,17 @@
-
 *)
-Update release date in readme.txt, changelog.txt and doc/reference/src/index.xml
+Update the release date in changelog.txt and the version in Directory.Build.props (VersionPrefix)
 
 *)
 Reference Doc Release Version + Date
 
 *)
-run "nant" from package root
+Add the strong name key common.net.snk to the repository root
 
 *)
-ensure non-redistributables are excluded:
-
-all Microsoft.* assemblies
+run "build.cmd" from the repository root; all tests pass on net481 and net10.0
 
 *)
-Common.Logging.2008.sln opens and compiles w/o errors (readd non-redistributables first!)
+packages in artifacts\packages contain lib\net481, lib\netstandard2.0 and lib\net10.0
 
 *)
 File Versions of Common.Logging.* binaries match Release Version

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Common.Logging library bindings for the Serilog logging framework.</Description>
+    <PackageTags>Serilog Common.Logging.Serilog logging log Common.Logging</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Common.Logging\Common.Logging.csproj" />
+    <PackageReference Include="Serilog" />
+    <PackageReference Include="Serilog.Settings.AppSettings" />
+  </ItemGroup>
+
+</Project>
